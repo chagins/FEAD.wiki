@@ -1,1 +1,1 @@
-FEAD 👉🏻 Front-End Architecture Design / Дизайн Архитектуры Фронтенд 👈🏻
+Front-End Architecture Design / Дизайн Архитектуры Фронтенд
