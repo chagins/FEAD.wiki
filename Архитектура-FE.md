@@ -104,6 +104,8 @@ Cлайсы разделяют слои по предметной области
 
 ![image](https://github.com/chagins/FEAD/assets/46863533/d0285b1e-91a4-40d4-b567-eadbce76d04d)
 
+#### 3.2.2.1 Shared слой приложения
+
 `shared layer`
 ---
 
