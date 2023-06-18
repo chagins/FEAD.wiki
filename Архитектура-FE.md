@@ -247,5 +247,55 @@ export const TaskDetails = () => {
 };
 ```
 
+`pages layer`
+---
 
+![image](https://github.com/chagins/FEAD/assets/46863533/2aafe751-9aaa-4075-8268-cde3145e947b)
+
+Слой состоит из слайсов - страниц. В index.ts файле описан роутинг.
+
+``` typescript
+export const Routing = () => {
+  const user = useAppSelector(userModel.selectUser);
+  const dispatch = useAppDispatch();
+
+  useEffect(() => {
+    dispatch(userModel.getUser());
+  }, [dispatch]);
+
+  return (
+    <Routes>
+      <Route path="/" element={<AppLayout />}>
+        <Route index element={<HomePage />} />
+        <Route path="/signIn" element={<SignInPage />} />
+        <Route path="/signUp" element={<SignUpPage />} />
+        <Route element={<ProtectedRoute isSignIn={user?.isLoggedIn || false} />}>
+          <Route path="/tasks" element={<TasksListPage />} />
+          <Route path="/tasks/:taskId" element={<TaskDetailsPage />} />
+        </Route>
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Route>
+    </Routes>
+  );
+};
+```
+
+`app layer`
+---
+
+![image](https://github.com/chagins/FEAD/assets/46863533/b1d8fb81-f60a-4fe0-9e6a-8166a3d4bba8)
+
+В слое app описана общая инициализирующая логика приложения: провайдеры, стор с подключением слайсов сущностей, глобальные стили.
+
+```typescript
+const App = () => {
+  return <Routing />;
+};
+
+export default withProviders(App);
+```
+
+---
+
+Архитектура FSD позволяет четко декомпозировать frontend приложение на структурные группы элементов,  содержит свод правил и соглашений по организации кода, позволяет сделать проект понятным и структурированным, обеспечивает быстрый анбординг новых членов команды разработки, увеличивает гибкость и масштабируемость, особенно в условиях регулярных изменений бизнеса.
 
