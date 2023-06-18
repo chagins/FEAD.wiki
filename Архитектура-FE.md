@@ -105,7 +105,7 @@ Cлайсы разделяют слои по предметной области
 ![image](https://github.com/chagins/FEAD/assets/46863533/d0285b1e-91a4-40d4-b567-eadbce76d04d)
 
 `shared layer`
-
+---
 
 ![image](https://github.com/chagins/FEAD/assets/46863533/634e6755-d930-43d7-b411-02c885a105bd)
 
@@ -211,7 +211,41 @@ export const ToggleTask = ({ id, isCompleted, withStatus }: TToggleTaskProps) =>
 };
 ```
 
+`widgets layer`
+---
 
+![image](https://github.com/chagins/FEAD/assets/46863533/30bdfca2-b2f2-40aa-b452-93d8f19c6361)
+
+На данном слое описываются полноценные самостоятельные блоки страницы. Состоит из слайсов AppLayout, NavigationList, TaskDetails, TasksList.
+
+Рассмотрим TaskDetails
+
+Виджет TaskDetails собирается из элементов нижестоящих слоев (features, entities, shared). В комментариях кода ниже описаны данные элементы.
+
+```typescript
+export const TaskDetails = () => {
+ ...
+  return (
+    <StyledBox>
+      {tasksStatus === 'pending' && <CircularProgress className="progress" />}
+      {((!task && tasksStatus !== 'pending') || tasksStatus === 'rejected') && (
+        <Alert severity="error">
+          <AlertTitle>Error</AlertTitle>
+          {tasksError}
+        </Alert>
+      )}
+      {task && (
+        <TaskCard // UI сегмент TaskCard сущности task
+          data={task}
+          titleAction={<StyledRouterLink to="/tasks">Back to list</StyledRouterLink>} // shared ui компонент StyledRouterLink 
+          firstCardAction={<ToggleTask id={task.id} isCompleted={task.completed} withStatus />} // фича ToggleTask 
+          secondCardAction={<DeleteTask id={task.id} redirectHref="/tasks" />} // фича DeleteTask 
+        />
+      )}
+    </StyledBox>
+  );
+};
+```
 
 
 
