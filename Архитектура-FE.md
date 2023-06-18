@@ -184,5 +184,34 @@ export const TaskCard = ({
 `features layer`
 ---
 
-На данном слое описаны модули - действия представляющие для пользователя бизнес ценность.
+![image](https://github.com/chagins/FEAD/assets/46863533/56062bf9-8712-44dd-990e-b18c96545e60)
+
+На данном слое описаны модули - действия представляющие для пользователя бизнес ценность. Определены слайсы - фичи входа и регистрации пользователя сгруппированные в каталоге auth, переключение темы SwitchTheme и сгруппированные в каталоге tasks фичи для манипуляции с задачами: AddTask, DeleteTask, ToggleTask, FilterTasks.
+
+Рассмотрим фичу ToggleTask. 
+
+![image](https://github.com/chagins/FEAD/assets/46863533/dd3cec56-3156-4289-82dd-46e1e7cc2c6d)
+
+Слайс ToggleTask содержит один сегмент UI с кодом компонента. Данная фича представляет для пользователя бизнес ценность, так как позовляет переключать статус задачи - открыта/закрыта.
+
+```typescript
+export const ToggleTask = ({ id, isCompleted, withStatus }: TToggleTaskProps) => {
+  const dispatch = useAppDispatch();
+
+  const onToggle = useCallback(() => {
+    dispatch(taskModel.toggleTaskMutation(id));
+  }, [dispatch, id]);
+
+  const checkbox = <Checkbox onClick={onToggle} checked={isCompleted} />;
+  const checkboxWithStatus = (
+    <FormControlLabel control={checkbox} label={taskLib.getTaskStatus(isCompleted)} />
+  );
+
+  return withStatus ? checkboxWithStatus : checkbox;
+};
+```
+
+
+
+
 
