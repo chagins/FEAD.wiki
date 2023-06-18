@@ -70,4 +70,35 @@ Cлайсы разделяют слои по предметной области
 
 ![image](https://github.com/chagins/FEAD/assets/46863533/103cfa79-aaae-49fb-af7e-67f2c485a8ce)
 
-Рассмотрим приложение разработанное с использованием данной архитектуры (находится в ветке TodoApp репозитория [link](https://github.com/chagins/FEAD/tree/TodoAPP/TodoAPP))
+Рассмотрим приложение разработанное с использованием данной архитектуры.
+
+### 3.2 TodoApp
+
+#### 3.2.1 Обзор приложения
+
+На главной странице есть меню для входа/регистрации пользователя, перехода к списку задач, переключению темы.
+
+![image](https://github.com/chagins/FEAD/assets/46863533/355a9a27-bb34-4570-82ba-1c0504ccbd9a)
+
+Экран регистрации пользователя
+
+![image](https://github.com/chagins/FEAD/assets/46863533/fe81207b-f793-4a48-895a-ec8fd53d6d37)
+
+Экран входа
+
+![image](https://github.com/chagins/FEAD/assets/46863533/71655f41-af97-4b0c-93e1-247a7919ef84)
+
+Экран списка задач
+
+![image](https://github.com/chagins/FEAD/assets/46863533/fced4a30-cd65-4c1a-9609-28aba649fad7)
+
+Экран открытой задачи
+
+![image](https://github.com/chagins/FEAD/assets/46863533/76459ad3-5cc1-4ffc-bfeb-cf7e20e9da00)
+
+Активирована темная тема
+
+![image](https://github.com/chagins/FEAD/assets/46863533/7e0229c1-731f-4a9d-b27e-988ada83c4b7)
+
+#### 3.2.2 Разбор архитектуры
+
